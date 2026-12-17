@@ -10,8 +10,7 @@ object ManagerScanner {
 
     /** Built-in KernelSU-family and APatch managers, priority order. */
     val BUILTIN = listOf(
-        "me.weishu.kernelsu.pr",
-        "me.weishu.kernelsu",
+        "com.rifsxd.ksunext",
         "com.sukisu.ultra.pr",
         "com.sukisu.ultra",
         "com.sukisu.nova.pr",

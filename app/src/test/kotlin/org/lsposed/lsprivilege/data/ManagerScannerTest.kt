@@ -24,8 +24,7 @@ class ManagerScannerTest {
     fun `resolvePackages puts chosen builtin first`() {
         assertEquals(
             listOf(
-                "me.weishu.kernelsu",
-                "me.weishu.kernelsu.pr",
+                "com.rifsxd.ksunext",
                 "com.sukisu.ultra.pr",
                 "com.sukisu.ultra",
                 "com.sukisu.nova.pr",
@@ -35,12 +34,13 @@ class ManagerScannerTest {
                 "com.kowx712.supermanager",
                 "me.bmax.apatch",
             ),
-            ManagerScanner.resolvePackages("me.weishu.kernelsu"),
+            ManagerScanner.resolvePackages("com.rifsxd.ksunext"),
         )
     }
 
     @Test
-    fun `builtin list covers SukiSU Ultra, its PR build, Nova, and APatch`() {
+    fun `builtin list covers KernelSU Next, SukiSU Ultra, its PR build, Nova, and APatch`() {
+        assertTrue("com.rifsxd.ksunext" in ManagerScanner.BUILTIN)
         assertTrue("com.sukisu.ultra" in ManagerScanner.BUILTIN)
         assertTrue("com.sukisu.ultra.pr" in ManagerScanner.BUILTIN)
         assertTrue("com.sukisu.nova" in ManagerScanner.BUILTIN)
@@ -60,12 +60,12 @@ class ManagerScannerTest {
     fun `sort puts compatible builtins first then compatible then label order`() {
         val sorted = listOf(
             candidate("z.app", hasKsud = false, label = "Zeta"),
-            candidate("me.weishu.kernelsu"),
+            candidate("com.rifsxd.ksunext"),
             candidate("a.app", hasKsud = false, label = "Alpha"),
             candidate("m.app", hasKsud = true, label = "Mid"),
         ).sortedWith(ManagerScanner.sortComparator())
         assertEquals(
-            listOf("me.weishu.kernelsu", "m.app", "a.app", "z.app"),
+            listOf("com.rifsxd.ksunext", "m.app", "a.app", "z.app"),
             sorted.map { it.packageName },
         )
     }

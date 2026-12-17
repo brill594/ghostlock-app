@@ -49,7 +49,7 @@ class ManagerScannerScanTest {
 
     @Test
     fun `scan keeps user apps and drops self and system apps`() {
-        install("me.weishu.kernelsu", system = false, ksud = true)
+        install("com.rifsxd.ksunext", system = false, ksud = true)
         install("me.bmax.apatch", system = false, ksud = true, daemonLib = "libapd.so")
         install("com.example.no-ksud", system = false, ksud = false)
         install("com.android.settings", system = true, ksud = false)
@@ -57,7 +57,7 @@ class ManagerScannerScanTest {
         val result = ManagerScanner.scan(pm, "org.lsposed.lsprivilege")
         // User apps without libksud/libapd stay visible for the show-all section.
         assertEquals(
-            listOf("me.bmax.apatch", "me.weishu.kernelsu", "com.example.no-ksud"),
+            listOf("me.bmax.apatch", "com.rifsxd.ksunext", "com.example.no-ksud"),
             result.map { it.packageName },
         )
         assertTrue(result[0].hasKsud)
