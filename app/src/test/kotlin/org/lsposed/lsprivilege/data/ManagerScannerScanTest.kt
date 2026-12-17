@@ -57,7 +57,7 @@ class ManagerScannerScanTest {
         val result = ManagerScanner.scan(pm, "org.lsposed.lsprivilege")
         // User apps without libksud/libapd stay visible for the show-all section.
         assertEquals(
-            listOf("me.bmax.apatch", "com.rifsxd.ksunext", "com.example.no-ksud"),
+            listOf("com.rifsxd.ksunext", "me.bmax.apatch", "com.example.no-ksud"),
             result.map { it.packageName },
         )
         assertTrue(result[0].hasKsud)
